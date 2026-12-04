@@ -1,0 +1,106 @@
+openapi: 3.0.3
+info:
+  title: SkillGraph AI API
+  version: 1.0.0
+  description: REST API specification for SkillGraph AI career readiness, skill gaps, resume analysis, and developer profiles.
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      summary: Service health and configured capabilities
+      responses:
+        "200":
+          description: Service operational
+  /careers:
+    get:
+      summary: List structured career tracks and weighted skill requirements
+      responses:
+        "200":
+          description: Career catalog
+  /opportunities:
+    get:
+      summary: Paginated internships and fresher jobs
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: workMode
+          schema: { type: string, enum: [all, Remote, Hybrid, On-site] }
+        - in: query
+          name: page
+          schema: { type: integer, minimum: 1, default: 1 }
+        - in: query
+          name: pageSize
+          schema: { type: integer, minimum: 1, maximum: 50, default: 10 }
+      responses:
+        "200":
+          description: Paginated opportunity list
+  /resume/analyze:
+    post:
+      summary: Analyze resume text against target career skills using Gemini
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: false
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fileName, mimeType, fileSizeBytes, extractedText, targetCareerTitle, requiredSkills, consentRecorded]
+              properties:
+                fileName: { type: string }
+                mimeType: { type: string }
+                fileSizeBytes: { type: integer }
+                extractedText: { type: string }
+                targetCareerTitle: { type: string }
+                requiredSkills:
+                  type: array
+                  items: { type: string }
+                consentRecorded: { type: boolean, enum: [true] }
+      responses:
+        "200":
+          description: Structured resume analysis with promptVersion and AI disclaimer
+          headers:
+            X-RateLimit-Limit: { schema: { type: integer } }
+            X-RateLimit-Remaining: { schema: { type: integer } }
+            X-Request-Id: { schema: { type: string } }
+        "400":
+          $ref: "#/components/responses/ErrorEnvelope"
+        "429":
+          $ref: "#/components/responses/ErrorEnvelope"
+  /github/profile/{username}:
+    get:
+      summary: Analyze public GitHub user profile and repositories
+      parameters:
+        - in: path
+          name: username
+          required: true
+          schema:
+            type: string
+            pattern: "^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$"
+      responses:
+        "200":
+          description: GitHub profile summary
+        "404":
+          $ref: "#/components/responses/ErrorEnvelope"
+components:
+  responses:
+    ErrorEnvelope:
+      description: Standard normalized error payload
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: object
+                required: [code, message, requestId]
+                properties:
+                  code: { type: string }
+                  message: { type: string }
+                  requestId: { type: string }

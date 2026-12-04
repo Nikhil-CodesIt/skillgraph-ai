@@ -1,0 +1,6 @@
+{
+  "name": "SkillGraph AI",
+  "description": "Production-grade career skill-gap analysis, explainable scoring, AI resume feedback, and personalized learning roadmap platform for students and career switchers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

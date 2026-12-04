@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   SkillGraph AI — Enterprise Career Intelligence Design System
+   Primary Navy: #101D3A | Primary Blue: #3478F6 | Teal: #19B99A
+   Violet: #8657E8 | Canvas: #F4F6FA | Card: #FFFFFF
+   Text: #17243B / #68758A | Border: #E3E8F0 | Warning: #E9A23B | Critical: #E05252
+   ========================================================================== */
+
+:root {
+  --sg-font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --sg-font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --sg-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Mode Surfaces & Ink */
+  --sg-bg: #f4f6fa;
+  --sg-surface: #ffffff;
+  --sg-surface-muted: #edf1f8;
+  --sg-surface-navy: #101d3a;
+  --sg-border: #e3e8f0;
+  --sg-border-strong: #cbd4e3;
+
+  --sg-text: #17243b;
+  --sg-text-secondary: #3b4a63;
+  --sg-text-muted: #68758a;
+
+  /* Brand & Semantic Accents */
+  --sg-navy: #101d3a;
+  --sg-primary: #3478f6;
+  --sg-primary-hover: #2564db;
+  --sg-primary-soft: rgba(52, 120, 246, 0.1);
+  --sg-teal: #19b99a;
+  --sg-success: #19b99a;
+  --sg-success-soft: rgba(25, 185, 154, 0.12);
+  --sg-violet: #8657e8;
+  --sg-violet-soft: rgba(134, 87, 232, 0.1);
+  --sg-warning: #e9a23b;
+  --sg-warning-soft: rgba(233, 162, 59, 0.14);
+  --sg-danger: #e05252;
+  --sg-danger-soft: rgba(224, 82, 82, 0.12);
+
+  /* Radii & Single-Elevation Depth */
+  --sg-radius-sm: 8px;
+  --sg-radius-md: 10px;
+  --sg-radius-lg: 12px;
+  --sg-shadow-sm: 0 1px 2px rgba(16, 29, 58, 0.04);
+  --sg-shadow-md: 0 10px 24px -8px rgba(16, 29, 58, 0.1);
+
+  --sg-z-header: 30;
+  --sg-z-drawer: 40;
+  --sg-z-modal: 50;
+  --sg-z-toast: 60;
+}
+
+.dark {
+  --sg-bg: #0b1426;
+  --sg-surface: #101d3a;
+  --sg-surface-muted: #162547;
+  --sg-surface-navy: #081021;
+  --sg-border: #203258;
+  --sg-border-strong: #2e4575;
+
+  --sg-text: #f4f6fa;
+  --sg-text-secondary: #cfd8e8;
+  --sg-text-muted: #93a2ba;
+
+  --sg-navy: #101d3a;
+  --sg-primary: #4b89f8;
+  --sg-primary-hover: #679cfa;
+  --sg-primary-soft: rgba(75, 137, 248, 0.16);
+  --sg-teal: #23cbb0;
+  --sg-success: #23cbb0;
+  --sg-success-soft: rgba(35, 203, 176, 0.15);
+  --sg-violet: #9b73ef;
+  --sg-violet-soft: rgba(155, 115, 239, 0.16);
+  --sg-warning: #f0b14e;
+  --sg-warning-soft: rgba(240, 177, 78, 0.16);
+  --sg-danger: #eb6767;
+  --sg-danger-soft: rgba(235, 103, 103, 0.16);
+
+  --sg-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --sg-shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.42);
+}
+
+@layer base {
+  html {
+    font-family: var(--sg-font-body);
+    color: var(--sg-text);
+    background-color: var(--sg-bg);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--sg-font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--sg-font-mono);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sg-primary);
+    outline-offset: 2px;
+  }
+}
+
+.sg-card {
+  background-color: var(--sg-surface);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  box-shadow: var(--sg-shadow-sm);
+}
+
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--sg-primary);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0 0 var(--sg-radius-sm) 0;
+}
+
+.skip-to-content:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
